@@ -1,0 +1,23 @@
+services:
+  emailservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: emailservice:1.0
+    container_name: emailservice
+
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    expose:
+      - "3000"
+
+    networks:
+      - mediawiki_default
+
+networks:
+  mediawiki_default:
+    external: true
