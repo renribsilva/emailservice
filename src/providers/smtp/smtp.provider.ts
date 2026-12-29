@@ -27,7 +27,10 @@ export class SmtpProvider implements EmailProvider {
 
   async send(options: SendEmailOptions): Promise<SendEmailResult> {
     const result = await this.transporter.sendMail({
-      from: options.from,
+      from: {
+        name: "WikiStudy",
+        address: options.from,
+      },
       to: options.to,
       subject: options.subject,
       html: options.html,
